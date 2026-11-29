@@ -3,6 +3,7 @@ import { GapNode, SeniorCard, StudentProfile, TrackCategory } from '../types';
 import { ALL_TRACKS, CCIT_AI_ARTIFACTS, CCIT_AI_COURSES, CCIT_AI_SKILLS } from '../data/ccitAiCards';
 import { buildGapMap, buildWeeklyAction, rankClosestSeniors } from '../engine/jejakEngine';
 import { AlertIcon, CheckIcon } from './Icons';
+import { PixelMapIcon, PixelMatchIcon, PixelProfileIcon } from './PixelArt';
 
 interface PreparerViewProps {
   cards: SeniorCard[];
@@ -380,15 +381,15 @@ export const PreparerView: React.FC<PreparerViewProps> = ({
             </div>
           </div>
 
-          {/* Action Bar: Run AI Match + Transparent 3-Step Pipeline Visualization */}
+          {/* Action Bar: Run AI Match */}
           <div className="pt-4 border-t-2 border-[var(--px-card-edge)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p className="text-xs text-[var(--muted)]">
-              Profile vector ready:{' '}
+              Your profile:{' '}
               <span className="font-mono-id font-bold text-[var(--ink)]">
                 {profile.coursesCompleted.length} courses · {profile.skills.length} skills ·{' '}
-                {profile.artifactsBuilt.length} repos
+                {profile.artifactsBuilt.length} projects
               </span>{' '}
-              (name excluded)
+              (anonymous, no name shared)
             </p>
             <button
               type="button"
@@ -396,35 +397,35 @@ export const PreparerView: React.FC<PreparerViewProps> = ({
               className="px-btn-primary px-btn-sm shrink-0"
             >
               {matchStep === 'embedding'
-                ? '1/2 Embedding profile...'
+                ? 'Reading your profile...'
                 : matchStep === 'ranking'
-                  ? '2/2 Ranking pgvector...'
-                  : 'Run AI Match'}
+                  ? 'Finding closest seniors...'
+                  : 'Match My Profile'}
             </button>
           </div>
         </section>
       )}
 
-      {/* How AI Matching Works: Live 3-Step Pipeline Trace */}
+      {/* How Matching Works: Visual, Plain-Language 3-Step Strip */}
       <section
-        aria-label="AI matching pipeline"
-        className="px-card p-4 space-y-3"
+        aria-label="How Jejak matches your profile"
+        className="px-card p-5 space-y-3.5"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="px-kicker">How AI Matching Works (Live Trace)</div>
+          <div className="px-kicker">How Jejak Matches You</div>
           <span className="font-mono-id text-[11px] text-[var(--muted)]">
             {aiOfflineMode
-              ? 'AI Offline · Plain-rule fallback active'
+              ? 'AI paused · Using direct filters instead'
               : matchStep === 'done'
-                ? `Matched ${rankedSeniors.length} peer vectors in ${profile.targetTrack}`
-                : 'Computing vector similarity...'}
+                ? `Compared with ${rankedSeniors.length} senior stories in ${profile.targetTrack}`
+                : 'Finding closest seniors...'}
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-          {/* Step 1: Embed Profile */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+          {/* Step 1: Read Profile */}
           <div
-            className={`p-3 border-2 transition ${
+            className={`p-3.5 border-2 transition flex items-start gap-3 ${
               aiOfflineMode
                 ? 'bg-[var(--amber-bg)] border-[var(--amber-border)]'
                 : matchStep === 'embedding'
@@ -432,22 +433,26 @@ export const PreparerView: React.FC<PreparerViewProps> = ({
                   : 'bg-[var(--page)] border-[var(--px-card-edge)]'
             }`}
           >
-            <div className="flex items-center justify-between font-mono-id text-[11px] font-bold">
-              <span>01. EMBED PROFILE</span>
-              <span className={aiOfflineMode ? 'text-[var(--amber-ink)]' : 'text-[var(--mint-ink)]'}>
-                {aiOfflineMode ? 'PAUSED' : 'AI · 0 PII'}
-              </span>
+            <span className="w-9 h-9 bg-[var(--surface)] border-2 border-[var(--px-edge)] flex items-center justify-center shrink-0">
+              <PixelProfileIcon className="w-5 h-5" />
+            </span>
+            <div className="min-w-0">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-bold text-[var(--ink)]">1. Read your profile</span>
+                <span className="font-mono-id text-[10px] font-bold text-[var(--mint-ink)]">
+                  {aiOfflineMode ? 'PAUSED' : 'PRIVATE'}
+                </span>
+              </div>
+              <p className="text-[var(--muted)] mt-1 leading-relaxed">
+                Uses your {profile.coursesCompleted.length} courses, {profile.skills.length}{' '}
+                skills, and {profile.artifactsBuilt.length} projects. Your name is never shared.
+              </p>
             </div>
-            <p className="text-[var(--muted)] mt-1 leading-relaxed">
-              Converts your {profile.coursesCompleted.length} courses, {profile.skills.length}{' '}
-              skills, and {profile.artifactsBuilt.length} repos into an anonymized vector (no name
-              or NIM sent).
-            </p>
           </div>
 
-          {/* Step 2: pgvector Similarity Ranking */}
+          {/* Step 2: Find Closest Seniors */}
           <div
-            className={`p-3 border-2 transition ${
+            className={`p-3.5 border-2 transition flex items-start gap-3 ${
               aiOfflineMode
                 ? 'bg-[var(--amber-bg)] border-[var(--amber-border)]'
                 : matchStep === 'ranking'
@@ -455,38 +460,50 @@ export const PreparerView: React.FC<PreparerViewProps> = ({
                   : 'bg-[var(--page)] border-[var(--px-card-edge)]'
             }`}
           >
-            <div className="flex items-center justify-between font-mono-id text-[11px] font-bold">
-              <span>02. COSINE SIMILARITY</span>
-              <span className={aiOfflineMode ? 'text-[var(--amber-ink)]' : 'text-[var(--mint-ink)]'}>
-                {aiOfflineMode ? 'FILTER ONLY' : 'PGVECTOR'}
-              </span>
+            <span className="w-9 h-9 bg-[var(--surface)] border-2 border-[var(--px-edge)] flex items-center justify-center shrink-0">
+              <PixelMatchIcon className="w-5 h-5" />
+            </span>
+            <div className="min-w-0">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-bold text-[var(--ink)]">2. Find closest seniors</span>
+                <span className="font-mono-id text-[10px] font-bold text-[var(--mint-ink)]">
+                  {aiOfflineMode ? 'FILTER' : 'AI MATCH'}
+                </span>
+              </div>
+              <p className="text-[var(--muted)] mt-1 leading-relaxed">
+                {rankedSeniors[0] ? (
+                  <>
+                    Closest match:{' '}
+                    <strong className="text-[var(--ink)]">
+                      {rankedSeniors[0].card.id} ({rankedSeniors[0].similarityScore}%)
+                    </strong>{' '}
+                    sharing {rankedSeniors[0].sharedCourses.length} courses &amp;{' '}
+                    {rankedSeniors[0].sharedSkills.length} skills.
+                  </>
+                ) : (
+                  'No matching senior stories for this company yet.'
+                )}
+              </p>
             </div>
-            <p className="text-[var(--muted)] mt-1 leading-relaxed">
-              {rankedSeniors[0] ? (
-                <>
-                  Top match:{' '}
-                  <strong className="text-[var(--ink)]">
-                    {rankedSeniors[0].card.id} ({rankedSeniors[0].similarityScore}%)
-                  </strong>{' '}
-                  via {rankedSeniors[0].sharedCourses.length} shared courses &amp;{' '}
-                  {rankedSeniors[0].sharedSkills.length} skills.
-                </>
-              ) : (
-                'No matching senior vectors in this company filter.'
-              )}
-            </p>
           </div>
 
-          {/* Step 3: Deterministic Gap Rules */}
-          <div className="p-3 border-2 bg-[var(--mint-bg)]/55 border-[var(--mint-border)]">
-            <div className="flex items-center justify-between font-mono-id text-[11px] font-bold">
-              <span>03. GAP MAP &amp; ACTION</span>
-              <span className="text-[var(--mint-ink)]">PLAIN RULES</span>
+          {/* Step 3: Show Your Gaps */}
+          <div className="p-3.5 border-2 bg-[var(--mint-bg)]/55 border-[var(--mint-border)] flex items-start gap-3">
+            <span className="w-9 h-9 bg-[var(--surface)] border-2 border-[var(--px-edge)] flex items-center justify-center shrink-0">
+              <PixelMapIcon className="w-5 h-5" />
+            </span>
+            <div className="min-w-0">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-bold text-[var(--ink)]">3. Show what is missing</span>
+                <span className="font-mono-id text-[10px] font-bold text-[var(--mint-ink)]">
+                  ALWAYS ON
+                </span>
+              </div>
+              <p className="text-[var(--muted)] mt-1 leading-relaxed">
+                Lists what those seniors had that you have not built yet, plus one 10-minute step
+                for this week.
+              </p>
             </div>
-            <p className="text-[var(--muted)] mt-1 leading-relaxed">
-              Compares Top-K seniors against your profile with deterministic set-diff rules (zero
-              hallucination, works even if AI is offline).
-            </p>
           </div>
         </div>
       </section>
@@ -700,10 +717,10 @@ export const PreparerView: React.FC<PreparerViewProps> = ({
         {/* Closest Seniors List */}
         <section className="lg:col-span-5 px-card p-5 space-y-4">
           <div className="pb-3 border-b-2 border-[var(--px-card-edge)]">
-            <div className="px-kicker">Embedding Match</div>
+            <div className="px-kicker">Closest Match</div>
             <h2 className="font-pixel text-2xl font-bold mt-1">Closest seniors</h2>
             <p className="text-xs text-[var(--muted)] mt-0.5">
-              Ranked by course &amp; artifact similarity (simulated pgvector).
+              Seniors whose courses, skills, and projects are most similar to yours.
             </p>
           </div>
 

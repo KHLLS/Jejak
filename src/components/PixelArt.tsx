@@ -52,6 +52,38 @@ export const PixelCardIcon: React.FC<IconProps> = ({ className = 'w-5 h-5' }) =>
   </svg>
 );
 
+/* 16-bit Pixel Student Profile Icon */
+export const PixelProfileIcon: React.FC<IconProps> = ({ className = 'w-6 h-6' }) => (
+  <svg viewBox="0 0 16 16" fill="none" shapeRendering="crispEdges" className={className} aria-hidden="true">
+    <rect x="2" y="1" width="12" height="14" fill="#FFFFFF" />
+    <rect x="2" y="1" width="12" height="2" fill="#1F3B30" />
+    <rect x="2" y="13" width="12" height="2" fill="#1F3B30" />
+    <rect x="1" y="2" width="2" height="12" fill="#1F3B30" />
+    <rect x="13" y="2" width="2" height="12" fill="#1F3B30" />
+    {/* Avatar head & shoulders */}
+    <rect x="6" y="4" width="4" height="3" fill="#22C58B" />
+    <rect x="5" y="8" width="6" height="2" fill="#1F3B30" />
+    {/* Checklist bar */}
+    <rect x="4" y="11" width="8" height="1" fill="#465B52" />
+  </svg>
+);
+
+/* 16-bit Pixel Match / Magnifier Icon */
+export const PixelMatchIcon: React.FC<IconProps> = ({ className = 'w-6 h-6' }) => (
+  <svg viewBox="0 0 16 16" fill="none" shapeRendering="crispEdges" className={className} aria-hidden="true">
+    <rect x="4" y="2" width="6" height="2" fill="#1F3B30" />
+    <rect x="2" y="4" width="2" height="6" fill="#1F3B30" />
+    <rect x="10" y="4" width="2" height="6" fill="#1F3B30" />
+    <rect x="4" y="10" width="6" height="2" fill="#1F3B30" />
+    <rect x="4" y="4" width="6" height="6" fill="#B9F4DC" />
+    {/* Target center dot */}
+    <rect x="6" y="6" width="2" height="2" fill="#0A6B3B" />
+    {/* Handle */}
+    <rect x="10" y="10" width="2" height="2" fill="#1F3B30" />
+    <rect x="12" y="12" width="2" height="2" fill="#1F3B30" />
+  </svg>
+);
+
 /* 16-bit Pixel Campus Building Icon */
 export const PixelCampusIcon: React.FC<IconProps> = ({ className = 'w-5 h-5' }) => (
   <svg viewBox="0 0 16 16" fill="none" shapeRendering="crispEdges" className={className} aria-hidden="true">
