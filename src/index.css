@@ -190,12 +190,19 @@
 }
 
 .px-btn-sm {
-  min-height: 36px;
-  padding: 0.35rem 0.75rem;
+  min-height: 44px;
+  padding: 0.4rem 0.75rem;
   font-size: 0.75rem;
   box-shadow:
     inset 0 -2px 0 #DCE8E1,
     0 2px 0 var(--px-edge);
+}
+
+@media (min-width: 640px) {
+  .px-btn-sm {
+    min-height: 36px;
+    padding: 0.35rem 0.75rem;
+  }
 }
 
 .px-btn-sm.px-btn-primary {

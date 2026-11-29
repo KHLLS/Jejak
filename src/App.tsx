@@ -52,15 +52,22 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[var(--page)] text-[var(--ink)] flex flex-col">
-      {/* Crisp Pixel-Bordered App Shell */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 px-btn-primary px-btn-sm"
+      >
+        Skip to main content
+      </a>
+
+      {/* Crisp Pixel-Bordered App Shell (single-row compact on mobile) */}
       <header className="sticky top-0 z-30 bg-[var(--surface)] border-b-2 border-[var(--px-edge)]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
           {/* Brand + Department */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={() => setActiveTab('explorer')}
-              className="flex items-center gap-2 text-left"
+              className="flex items-center gap-2 text-left min-h-[44px] sm:min-h-0"
             >
               <span className="w-8 h-8 bg-[var(--canary)] border-2 border-[var(--px-edge)] text-[var(--ink)] flex items-center justify-center">
                 <TrailMark className="w-5 h-5" />
@@ -72,8 +79,8 @@ export function App() {
             </span>
           </div>
 
-          {/* 3-Role Switcher */}
-          <nav aria-label="Jejak student roles" className="flex items-center gap-1.5">
+          {/* Desktop 3-Role Switcher (moves to bottom bar on mobile) */}
+          <nav aria-label="Jejak student roles" className="hidden sm:flex items-center gap-1.5">
             {tabs.map((tab) => {
               const active = activeTab === tab.id;
               return (
@@ -96,11 +103,11 @@ export function App() {
           </nav>
 
           {/* Profile Shortcut + Resilience Toggle + Sign Out */}
-          <div className="flex items-center gap-2 text-xs">
+          <div className="flex items-center gap-1.5 sm:gap-2 text-xs">
             <button
               type="button"
               onClick={() => setActiveTab('preparer')}
-              className="min-h-[36px] px-2.5 py-1 border-2 border-[var(--px-edge)] bg-[var(--cream)] hover:bg-[var(--canary-soft)] text-[var(--ink)] font-semibold transition"
+              className="hidden lg:inline-flex items-center min-h-[36px] px-2.5 py-1 border-2 border-[var(--px-edge)] bg-[var(--cream)] hover:bg-[var(--canary-soft)] text-[var(--ink)] font-semibold transition"
             >
               My Profile ({profile.coursesCompleted.length}c·{profile.skills.length}s·{profile.artifactsBuilt.length}p)
             </button>
@@ -109,18 +116,18 @@ export function App() {
               aria-pressed={aiOfflineMode}
               onClick={() => setAiOfflineMode((v) => !v)}
               title="Simulate AI Gateway outage to verify plain-rule search and gap calculation"
-              className={`min-h-[36px] px-2.5 py-1 border-2 font-mono-id text-xs font-semibold transition ${
+              className={`min-h-[44px] sm:min-h-[36px] px-2.5 py-1 border-2 font-mono-id text-xs font-semibold transition ${
                 aiOfflineMode
                   ? 'bg-[var(--amber-bg)] border-[var(--px-edge)] text-[var(--amber-ink)]'
                   : 'bg-[var(--mint-bg)] border-[var(--px-edge)] text-[var(--mint-ink)]'
               }`}
             >
-              {aiOfflineMode ? 'AI: OFFLINE' : 'AI: ONLINE'}
+              {aiOfflineMode ? 'AI: OFF' : 'AI: ON'}
             </button>
             <button
               type="button"
               onClick={() => setSignedInEmail(null)}
-              className="min-h-[36px] px-2.5 py-1 border-2 border-[var(--px-card-edge)] bg-[var(--surface)] hover:border-[var(--px-edge)] text-[var(--muted)] hover:text-[var(--ink)] font-semibold transition"
+              className="min-h-[44px] sm:min-h-[36px] px-2.5 py-1 border-2 border-[var(--px-card-edge)] bg-[var(--surface)] hover:border-[var(--px-edge)] text-[var(--muted)] hover:text-[var(--ink)] font-semibold transition"
             >
               Sign out
             </button>
@@ -128,8 +135,8 @@ export function App() {
         </div>
       </header>
 
-      {/* Main Workspace */}
-      <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-7">
+      {/* Main Workspace (extra bottom padding on mobile so bottom nav never overlaps content) */}
+      <main id="main-content" className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-7 pb-24 sm:pb-7">
         {activeTab === 'explorer' && (
           <ExplorerView
             cards={cards}
@@ -160,7 +167,7 @@ export function App() {
       </main>
 
       {/* Footer */}
-      <footer className="w-full bg-[var(--surface)] border-t-2 border-[var(--px-edge)]">
+      <footer className="w-full bg-[var(--surface)] border-t-2 border-[var(--px-edge)] pb-20 sm:pb-0">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted)]">
           <span>
             Signed in as <span className="font-mono-id text-[var(--ink)]">{signedInEmail}</span> ·
@@ -169,6 +176,32 @@ export function App() {
           <span className="font-mono-id">Jejak · Team Mocin Kenari · GDG OC Semi-Final</span>
         </div>
       </footer>
+
+      {/* Mobile Bottom Navigation Bar (one-thumb reach, 52px targets, safe-area aware) */}
+      <nav
+        aria-label="Mobile navigation"
+        className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--surface)] border-t-2 border-[var(--px-edge)] grid grid-cols-3 gap-1.5 px-2.5 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+      >
+        {tabs.map((tab) => {
+          const active = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              aria-current={active ? 'page' : undefined}
+              onClick={() => setActiveTab(tab.id)}
+              className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-[11px] border-2 transition ${
+                active
+                  ? 'bg-[var(--canary)] border-[var(--px-edge)] text-[var(--ink)] font-bold'
+                  : 'bg-[var(--page)] border-[var(--px-card-edge)] text-[var(--muted)] font-semibold'
+              }`}
+            >
+              {tab.icon}
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
+      </nav>
 
       {/* Slide-Over Senior Card Drawer */}
       <SeniorCardDrawer

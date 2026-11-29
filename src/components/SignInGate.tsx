@@ -34,6 +34,13 @@ export const SignInGate: React.FC<SignInGateProps> = ({ onSignIn, totalCards }) 
 
   return (
     <div className="min-h-screen bg-[var(--page)] text-[var(--ink)] flex flex-col">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 px-btn-primary px-btn-sm"
+      >
+        Skip to main content
+      </a>
+
       {/* Minimal Top Bar */}
       <header className="w-full bg-[var(--surface)] border-b-2 border-[var(--px-edge)]">
         <div className="max-w-6xl mx-auto px-5 py-3.5 flex items-center justify-between gap-4">
@@ -60,7 +67,7 @@ export const SignInGate: React.FC<SignInGateProps> = ({ onSignIn, totalCards }) 
 
       {/* Clean Hero + Pixel Campus-to-Office Scene */}
       <div className="flex-1 bg-[var(--sky)] flex flex-col justify-between relative overflow-hidden">
-        <main className="w-full max-w-6xl mx-auto px-5 pt-10 pb-4 lg:pt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+        <main id="main-content" className="w-full max-w-6xl mx-auto px-5 pt-8 pb-4 lg:pt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
           {/* Left: Short, High-Impact Copy */}
           <section className="lg:col-span-7 space-y-5">
             <div className="px-kicker">Campus Internship Path Map</div>
@@ -99,7 +106,7 @@ export const SignInGate: React.FC<SignInGateProps> = ({ onSignIn, totalCards }) 
 
               <form onSubmit={handleSubmit} className="space-y-3" noValidate>
                 <div>
-                  <label htmlFor="campus-email" className="sr-only">
+                  <label htmlFor="campus-email" className="block text-xs font-bold mb-1.5">
                     University email
                   </label>
                   <input
