@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Emerald Trail Palette (Original identity for Jejak) */
+    --page: #F6F8F6;
+    --surface: #FFFFFF;
+    --cream: #EEF6F1;
+    --cream-2: #E2EFE8;
+    --sky: #E3F5EC;
+    --sky-deep: #CCEBD9;
+    --dark-panel: #111F1A;
+    --dark-raised: #1A2E27;
+    --dark-ink: #E6F2EC;
+    --ink: #13221C;
+    --muted: #465B52;
+    --faint: #647A70;
+    --px-edge: #1F3B30;
+    --px-card-edge: #C7DBD1;
+
+    /* Primary Jade Emerald Accent (maps to tactile 3D buttons & highlighter) */
+    --canary: #22C58B;
+    --canary-face: #22C58B;
+    --canary-hover: #31D49A;
+    --canary-top: #6EF2C2;
+    --canary-bevel: #129A6A;
+    --canary-soft: #B9F4DC;
+    --canary-ink: #0D6B4A;
+
+    /* Semantic States */
+    --mint-bg: #DDF5E7;
+    --mint-ink: #0A6B3B;
+    --mint-border: #74C99C;
+    --amber-bg: #FFF0CF;
+    --amber-ink: #9A4A06;
+    --amber-border: #E5B567;
+    --coral-bg: #FFE6E1;
+    --coral-ink: #9E2A2B;
+    --coral-border: #E8A598;
+  }
+
+  html {
+    background-color: var(--page);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--page);
+    color: var(--ink);
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  summary,
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--px-edge);
+    outline-offset: 2px;
+  }
+}
+
+/* Crisp, High-Legibility Display Font (replaces pixel font) */
+.font-pixel {
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-px-label {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.font-mono-id {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp Tactile Cards (0px radius, 2px pine border, hard offset shadow) */
+.px-card {
+  background: var(--surface);
+  border: 2px solid var(--px-edge);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 rgba(31, 59, 48, 0.18);
+}
+
+.px-card-soft {
+  background: var(--surface);
+  border: 2px solid var(--px-card-edge);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 rgba(31, 59, 48, 0.09);
+}
+
+.px-card-cream {
+  background: var(--cream);
+  border: 2px solid var(--px-edge);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 rgba(31, 59, 48, 0.15);
+}
+
+/* Tactile 3D Bevel Primary Button (Emerald Trail) */
+.px-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 1.25rem;
+  background: var(--canary-face);
+  color: #09241A;
+  font-weight: 700;
+  font-size: 0.875rem;
+  border: 2px solid var(--px-edge);
+  border-radius: 0;
+  box-shadow:
+    inset 0 2px 0 var(--canary-top),
+    inset 0 -3px 0 var(--canary-bevel),
+    0 4px 0 var(--px-edge);
+  transition: transform 80ms ease, box-shadow 80ms ease, background-color 100ms ease;
+}
+
+.px-btn-primary:hover {
+  background: var(--canary-hover);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 2px 0 var(--canary-top),
+    inset 0 -3px 0 var(--canary-bevel),
+    0 5px 0 var(--px-edge);
+}
+
+.px-btn-primary:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 0 var(--canary-bevel),
+    0 1px 0 var(--px-edge);
+}
+
+/* Tactile 3D Bevel Secondary Button */
+.px-btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.875rem;
+  border: 2px solid var(--px-edge);
+  border-radius: 0;
+  box-shadow:
+    inset 0 -3px 0 #DCE8E1,
+    0 3px 0 var(--px-edge);
+  transition: transform 80ms ease, box-shadow 80ms ease, background-color 100ms ease;
+}
+
+.px-btn-quiet:hover {
+  background: #F2F8F5;
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 -3px 0 #DCE8E1,
+    0 4px 0 var(--px-edge);
+}
+
+.px-btn-quiet:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--px-edge);
+}
+
+.px-btn-sm {
+  min-height: 36px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  box-shadow:
+    inset 0 -2px 0 #DCE8E1,
+    0 2px 0 var(--px-edge);
+}
+
+.px-btn-sm.px-btn-primary {
+  box-shadow:
+    inset 0 2px 0 var(--canary-top),
+    inset 0 -2px 0 var(--canary-bevel),
+    0 2px 0 var(--px-edge);
+}
+
+/* Input & Select */
+.px-input {
+  background: var(--surface);
+  border: 2px solid var(--px-edge);
+  border-radius: 0;
+  color: var(--ink);
+  box-shadow: inset 2px 2px 0 rgba(31, 59, 48, 0.06);
+}
+
+.px-input:focus {
+  background: #FAFDFB;
+}
+
+/* Marker Highlighter Sweep */
+.px-highlight {
+  background: linear-gradient(transparent 56%, var(--canary-soft) 56%, var(--canary-soft) 94%, transparent 94%);
+  padding: 0 4px;
+}
+
+/* Clean Mono Kicker with 8x8 emerald square marker */
+.px-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  color: var(--canary-ink);
+  text-transform: uppercase;
+}
+
+.px-kicker::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--canary);
+  border: 1px solid var(--px-edge);
+  flex-shrink: 0;
+}
+
+/* Emerald Checkered Trail Horizon Strip */
+.px-horizon {
+  height: 32px;
+  background-color: #22C58B;
+  background-image:
+    linear-gradient(45deg, #16A371 25%, transparent 25%),
+    linear-gradient(-45deg, #16A371 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #5EEAB6 75%),
+    linear-gradient(-45deg, transparent 75%, #5EEAB6 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  border-top: 2px solid var(--px-edge);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
