@@ -16,6 +16,14 @@ export function App() {
   const [profile, setProfile] = useState<StudentProfile>(DEFAULT_DEMO_PROFILE);
   const [inspectedCard, setInspectedCard] = useState<SeniorCard | null>(null);
   const [aiOfflineMode, setAiOfflineMode] = useState(false);
+  const [shortlistedIds, setShortlistedIds] = useState<string[]>([]);
+  const [profileOpenTick, setProfileOpenTick] = useState(0);
+
+  const handleToggleShortlist = (id: string) => {
+    setShortlistedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
 
   const handleSignIn = (email: string) => {
     setSignedInEmail(email);
@@ -106,7 +114,10 @@ export function App() {
           <div className="flex items-center gap-1.5 sm:gap-2 text-xs">
             <button
               type="button"
-              onClick={() => setActiveTab('preparer')}
+              onClick={() => {
+                setActiveTab('preparer');
+                setProfileOpenTick((t) => t + 1);
+              }}
               className="hidden lg:inline-flex items-center min-h-[36px] px-2.5 py-1 border-2 border-[var(--px-edge)] bg-[var(--cream)] hover:bg-[var(--canary-soft)] text-[var(--ink)] font-semibold transition"
             >
               My Profile ({profile.coursesCompleted.length}c·{profile.skills.length}s·{profile.artifactsBuilt.length}p)
@@ -141,6 +152,8 @@ export function App() {
           <ExplorerView
             cards={cards}
             aiOfflineMode={aiOfflineMode}
+            shortlistedIds={shortlistedIds}
+            onToggleShortlist={handleToggleShortlist}
             onInspectCard={setInspectedCard}
             onPrepareForCard={handlePrepareForCard}
           />
@@ -151,8 +164,10 @@ export function App() {
             cards={cards}
             profile={profile}
             aiOfflineMode={aiOfflineMode}
+            profileOpenTick={profileOpenTick}
             onUpdateProfile={setProfile}
             onInspectCardById={handleInspectById}
+            onGoToContributor={() => setActiveTab('contributor')}
           />
         )}
 

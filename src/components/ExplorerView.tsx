@@ -6,6 +6,8 @@ import { SearchIcon } from './Icons';
 interface ExplorerViewProps {
   cards: SeniorCard[];
   aiOfflineMode: boolean;
+  shortlistedIds: string[];
+  onToggleShortlist: (id: string) => void;
   onInspectCard: (card: SeniorCard) => void;
   onPrepareForCard: (card: SeniorCard) => void;
 }
@@ -13,6 +15,8 @@ interface ExplorerViewProps {
 export const ExplorerView: React.FC<ExplorerViewProps> = ({
   cards,
   aiOfflineMode,
+  shortlistedIds,
+  onToggleShortlist,
   onInspectCard,
   onPrepareForCard,
 }) => {
@@ -20,10 +24,12 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
   const [selectedTrack, setSelectedTrack] = useState<TrackCategory | 'All'>('All');
   const [selectedOutcome, setSelectedOutcome] = useState<Outcome | 'All'>('All');
   const [selectedCourse, setSelectedCourse] = useState<string>('All');
+  const [onlyShortlisted, setOnlyShortlisted] = useState(false);
 
   const filteredCards = useMemo(() => {
     const q = query.trim().toLowerCase();
     return cards.filter((card) => {
+      if (onlyShortlisted && !shortlistedIds.includes(card.id)) return false;
       if (selectedTrack !== 'All' && card.track !== selectedTrack) return false;
       if (selectedOutcome !== 'All' && card.outcome !== selectedOutcome) return false;
       if (selectedCourse !== 'All' && !card.coursesUsed.includes(selectedCourse)) return false;
@@ -35,7 +41,7 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
         card.coursesUsed.some((c) => c.toLowerCase().includes(q))
       );
     });
-  }, [cards, query, selectedTrack, selectedOutcome, selectedCourse]);
+  }, [cards, query, selectedTrack, selectedOutcome, selectedCourse, onlyShortlisted, shortlistedIds]);
 
   const acceptedCount = filteredCards.filter((c) => c.outcome === 'Accepted').length;
   const unsuccessfulCount = filteredCards.length - acceptedCount;
@@ -45,6 +51,7 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
     setSelectedTrack('All');
     setSelectedOutcome('All');
     setSelectedCourse('All');
+    setOnlyShortlisted(false);
   };
 
   return (
@@ -148,12 +155,26 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted)] pt-1">
-          <span className="font-mono-id">
-            {aiOfflineMode
-              ? 'AI GATEWAY OFFLINE: Explorer search still works via plain SQL rules.'
-              : 'Plain-rule structured search (no model needed) · Demo dataset'}
-          </span>
-          {(query || selectedTrack !== 'All' || selectedOutcome !== 'All' || selectedCourse !== 'All') && (
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              aria-pressed={onlyShortlisted}
+              onClick={() => setOnlyShortlisted((v) => !v)}
+              className={`min-h-[36px] px-3 py-1 border-2 font-semibold transition ${
+                onlyShortlisted
+                  ? 'bg-[var(--canary)] border-[var(--px-edge)] text-[var(--ink)]'
+                  : 'bg-[var(--page)] border-[var(--px-card-edge)] text-[var(--ink)] hover:border-[var(--px-edge)]'
+              }`}
+            >
+              My Shortlist ({shortlistedIds.length})
+            </button>
+            <span className="font-mono-id">
+              {aiOfflineMode
+                ? 'AI paused · Direct filters still active'
+                : 'Works with direct filters · Demo dataset'}
+            </span>
+          </div>
+          {(query || selectedTrack !== 'All' || selectedOutcome !== 'All' || selectedCourse !== 'All' || onlyShortlisted) && (
             <button
               type="button"
               onClick={resetFilters}
@@ -265,6 +286,18 @@ export const ExplorerView: React.FC<ExplorerViewProps> = ({
 
                 {/* Right: Tactile Pixel Buttons */}
                 <div className="lg:w-3/12 flex flex-wrap sm:flex-nowrap lg:justify-end gap-2 shrink-0">
+                  <button
+                    type="button"
+                    aria-pressed={shortlistedIds.includes(card.id)}
+                    onClick={() => onToggleShortlist(card.id)}
+                    className={`px-btn-sm border-2 font-semibold transition ${
+                      shortlistedIds.includes(card.id)
+                        ? 'bg-[var(--canary-soft)] border-[var(--px-edge)] text-[var(--ink)]'
+                        : 'bg-[var(--surface)] border-[var(--px-card-edge)] text-[var(--muted)] hover:border-[var(--px-edge)] hover:text-[var(--ink)]'
+                    }`}
+                  >
+                    {shortlistedIds.includes(card.id) ? 'Saved' : 'Save'}
+                  </button>
                   <button
                     type="button"
                     onClick={() => onInspectCard(card)}

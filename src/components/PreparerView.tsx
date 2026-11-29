@@ -1,28 +1,36 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { GapNode, SeniorCard, StudentProfile, TrackCategory } from '../types';
 import { ALL_TRACKS, CCIT_AI_ARTIFACTS, CCIT_AI_COURSES, CCIT_AI_SKILLS } from '../data/ccitAiCards';
 import { buildGapMap, buildWeeklyAction, rankClosestSeniors } from '../engine/jejakEngine';
 import { AlertIcon, CheckIcon } from './Icons';
-import { PixelMapIcon, PixelMatchIcon, PixelProfileIcon } from './PixelArt';
+import { PixelCardIcon, PixelMapIcon, PixelMatchIcon, PixelProfileIcon } from './PixelArt';
 
 interface PreparerViewProps {
   cards: SeniorCard[];
   profile: StudentProfile;
   aiOfflineMode: boolean;
-  defaultProfileOpen?: boolean;
+  profileOpenTick?: number;
   onUpdateProfile: (next: StudentProfile) => void;
   onInspectCardById: (id: string) => void;
+  onGoToContributor: () => void;
 }
 
 export const PreparerView: React.FC<PreparerViewProps> = ({
   cards,
   profile,
   aiOfflineMode,
-  defaultProfileOpen = true,
+  profileOpenTick = 0,
   onUpdateProfile,
   onInspectCardById,
+  onGoToContributor,
 }) => {
-  const [showProfileEditor, setShowProfileEditor] = useState(defaultProfileOpen);
+  const [showProfileEditor, setShowProfileEditor] = useState(false);
+
+  useEffect(() => {
+    if (profileOpenTick > 0) {
+      setShowProfileEditor(true);
+    }
+  }, [profileOpenTick]);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [actionCompleted, setActionCompleted] = useState(false);
   const [matchStep, setMatchStep] = useState<'idle' | 'embedding' | 'ranking' | 'done'>('done');
@@ -191,6 +199,40 @@ export const PreparerView: React.FC<PreparerViewProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Compact 1-Line Profile Summary Bar (keeps Visual Gap Map above the fold on projectors) */}
+      {!showProfileEditor && (
+        <div className="px-card-cream px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="w-8 h-8 bg-[var(--surface)] border-2 border-[var(--px-edge)] flex items-center justify-center shrink-0">
+              <PixelProfileIcon className="w-5 h-5" />
+            </span>
+            <div className="text-xs min-w-0">
+              <span className="font-bold text-[var(--ink)]">Your Profile (Sem {profile.semester}): </span>
+              <span className="font-mono-id text-[var(--muted)]">
+                {profile.coursesCompleted.length} courses · {profile.skills.length} skills ·{' '}
+                {profile.artifactsBuilt.length} projects
+              </span>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setShowProfileEditor(true)}
+              className="px-btn-quiet px-btn-sm"
+            >
+              Edit courses, skills &amp; projects
+            </button>
+            <button
+              type="button"
+              onClick={handleRunAiMatch}
+              className="px-btn-primary px-btn-sm"
+            >
+              {matchStep === 'done' ? 'Match My Profile' : 'Matching...'}
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Prominent Student Profile Builder (Input for AI Similarity Matching) */}
       {showProfileEditor && (
@@ -777,6 +819,31 @@ export const PreparerView: React.FC<PreparerViewProps> = ({
           </div>
         </section>
       </div>
+
+      {/* Cohort Loop Bridge: Preparer -> Contributor */}
+      <section className="px-card-cream p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-start sm:items-center gap-3">
+          <span className="w-10 h-10 bg-[var(--surface)] border-2 border-[var(--px-edge)] flex items-center justify-center shrink-0">
+            <PixelCardIcon className="w-5 h-5" />
+          </span>
+          <div>
+            <div className="font-bold text-sm text-[var(--ink)]">
+              Finished your internship? Close the cohort loop.
+            </div>
+            <p className="text-xs text-[var(--muted)] mt-0.5">
+              Every Explorer becomes a Preparer, then a Contributor so the next batch does not start
+              from zero.
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={onGoToContributor}
+          className="px-btn-primary px-btn-sm shrink-0"
+        >
+          Write a 5-min card
+        </button>
+      </section>
     </div>
   );
 };
